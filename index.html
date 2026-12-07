@@ -1,0 +1,1046 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIFT: Risk-Informed Fast Traversal with Causal Perception for Quadrupedal Navigation in Dense Clutter</title>
+  <link rel="icon" type="image/x-icon" href="static/images/RIFT.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-tooltip/dist/css/bulma-tooltip.min.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+  </script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+</head>
+<body>
+
+
+
+
+
+<section class="hero is-fullheight hero-landing">
+  <div class="hero-video-wrap" aria-hidden="true">
+    <video playsinline muted loop preload="none">
+      <source data-src="static/videos/RIFT_page_demo_2k.mp4" type="video/mp4; codecs=avc1">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title publication-title">
+            <span class="hero-title-main">RIFT: Risk-Informed Fast Traversal  </span>
+            <span class="hero-title-sub">with Causal Perception for</span>
+            <span class="hero-title-sub">Quadrupedal Navigation in Dense Clutter</span>
+          </h1>
+
+          <p class="landing-scroll-hint">Scroll to explore experiments and results</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="hero is-fullheight hero-landing">
+  <div class="hero-video-wrap" aria-hidden="true">
+    <video playsinline muted loop preload="none">
+      <source data-src="static/videos/RIFT_page_demo_sim_2k.mp4" type="video/mp4; codecs=avc1">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+</section>
+
+
+
+<section class="hero is-small is-light range-top-videos">
+  <div class="hero-body">
+    <div class="container">
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <h2 class="title is-3 range-top-videos-title">Real-World Experiment</h2>
+          <video loop muted playsinline controls preload="none" style="width:100%; height:auto;">
+            <source data-src="static/videos/RIFT_1080p_50.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <h2 class="title is-3 range-top-videos-title">Simulation Demo</h2>
+          <video loop muted playsinline controls preload="none" style="width:100%; height:auto;">
+            <source data-src="static/videos/RIFT_SIM_1080p_50.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section hero is-light abstract-section">
+  <div class="container">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified" style="line-height: 1.7;">
+          <p>
+            Fast quadrupedal navigation in dense clutter requires a robot to remain agile while continuously regulating collision risk under limited perception. Existing agile locomotion policies often lack an explicit interface between local risk and speed, and purely reactive perception may fail when recently observed obstacles leave the camera field of view before the robot has cleared them. We present <strong>RIFT</strong>, a risk-conditioned perception-locomotion framework for high-speed traversal in dense clutter. RIFT introduces an Action-sampled Risk Estimator (ARE) that evaluates the local action neighborhood around an agile locomotion prior and predicts current risk, short-horizon future risk, and action-induced risk dispersion. These estimates are converted into a risk-gated velocity envelope and further used as online cues for residual action correction. RIFT also proposes Offline-and-Online Risk-aware Memory-enhanced Action Correction (OAO-RMAC), which combines offline risk-aware velocity regularization with online risk-conditioned memory to suppress locally fragile motions while preserving agile traversal. For onboard perception, RIFT uses a causal-inspired two-stage depth-to-ray training scheme that maps depth images to an 11-ray distance representation with real-world LiDAR supervision. Across simulation and real-world experiments on a Unitree Go2 covering more than 20 challenging scenarios, RIFT substantially improves the success--safety tradeoff over the Agile and ABS baselines, achieving a 95.5% real-world success rate and a peak velocity of 4.14&nbsp;m/s while running fully onboard at 50&nbsp;Hz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3" style="margin-left: 0rem;">Real-World Experiments</h2>
+
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        1. Large-Area Traversal: Dense Static
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo10_720_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo12_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo11_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data2_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        2. Small-Area Traversal: Dense Static
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo13_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo14_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        3. Large-Structure Obstacles
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo16_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo17_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        4. Mixed Static and Dynamic Obstacles
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo6_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo9_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo3_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data3_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        5. Uneven and Slippery Terrains
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data5_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo7_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        6. Suddenly Emerging Dynamic Obstacles
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo4_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo8_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo2_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo1_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        7. Agility Evaluation
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls preload="none" style="width:100%; height:auto;">
+            <source data-src="static/videos/demo5_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls preload="none" style="width:100%; height:auto;">
+            <source data-src="static/videos/demo15_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        8. Comparative Test I: Dense Static
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data1_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT: Success</p>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data1_online_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (on)</sup>: Success</p>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data1_offline_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (off)</sup>: Timeout</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data1_agile_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Agile: Collision</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data1_abs_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">ABS: Collision</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        9. Comparative Test II: Dense Static
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data2_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT: Success</p>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data2_online_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (on)</sup>: Success</p>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data2_offline_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (off)</sup>: Success</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data2_agile_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Agile: Collision</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data2_abs_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">ABS: Collision</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        10. Comparative Test III:  Mixed Static and Dynamic
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data3_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT: Success</p>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data3_online_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (on)</sup>: Success</p>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data3_offline_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (off)</sup>: Success</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data3_agile_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Agile: Collision</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data3_abs_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">ABS: Collision</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        11. Comparative Test IV: Large-Structure
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/demo17_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Extremely Narrow Passage - RIFT: Success</p>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data4_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Narrow Passage - RIFT: Success</p>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data4_agile_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Narrow Passage - Agile: Success</p>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data4_abs_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Narrow Passage - ABS: Collision</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        12. Comparative Test V: Forest
+      </h3>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data5_revise_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT: Success</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data5_agile_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Agile: Success</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/data5_abs_720p_60.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">ABS: Collision</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3" style="margin-left: 0rem;">Simulation Experiments</h2>
+
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        13. Comparative Test: Dense Static
+      </h3>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/RIFT_sim.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT: 25 / 0 / 0</p>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/online_sim.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (on)</sup>: 24 / 1 / 0</p>
+        </div>
+
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.5rem;">
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/offline_sim.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">RIFT<sup> (off)</sup>: 25 / 0 / 0</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/agile_sim.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">Agile: 2 / 23 / 0</p>
+        </div>
+
+        <div class="column is-4-desktop is-12-tablet has-text-centered">
+          <video loop muted playsinline controls style="width:100%; height:auto;">
+            <source data-src="static/videos/abs_sim.mp4" type="video/mp4; codecs=avc1">
+            Your browser does not support the video tag.
+          </video>
+          <p style="margin-top: 0.5rem; font-weight: 600;">ABS: 0 / 2 / 23</p>
+        </div>
+      </div>
+
+      <p style="margin-top: -0.4rem; margin-bottom: 0.9rem; font-size: 0.95rem; color: #6b7280;">
+        *Note: a / b / c = Reach / Collision / Timeout
+      </p>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    (function () {
+      const allVideos = Array.from(document.querySelectorAll("video"));
+      if (!allVideos.length) {
+        return;
+      }
+
+      const videos = allVideos.filter(function (video) {
+        return !video.hasAttribute("data-no-autoplay");
+      });
+      const visibleState = new WeakMap();
+      const maxAutoPlayVideos = 6;
+      const maxAutoPlayRows = 2;
+      const lazyLoadDistance = 900;
+      const visibilityThreshold = 0.25;
+      const hasObserver = videos.length && "IntersectionObserver" in window;
+      let ticking = false;
+
+      function loadVideo(video) {
+        if (video.dataset.lazyLoaded === "true") {
+          return;
+        }
+
+        let hasLazySource = false;
+
+        Array.from(video.querySelectorAll("source[data-src]")).forEach(function (source) {
+          if (!source.getAttribute("src")) {
+            source.setAttribute("src", source.dataset.src);
+            hasLazySource = true;
+          }
+        });
+
+        if (video.dataset.src && !video.getAttribute("src")) {
+          video.setAttribute("src", video.dataset.src);
+          hasLazySource = true;
+        }
+
+        video.dataset.lazyLoaded = "true";
+
+        if (hasLazySource) {
+          video.load();
+        }
+      }
+
+      function safePlay(video) {
+        loadVideo(video);
+
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      }
+
+      function updateVideoPlayback(video, shouldPlay) {
+        if (shouldPlay) {
+          loadVideo(video);
+
+          if (video.paused) {
+            safePlay(video);
+          }
+          return;
+        }
+
+        if (!video.paused) {
+          video.pause();
+        }
+      }
+
+      function pauseAllVideos() {
+        allVideos.forEach(function (video) {
+          if (!video.paused) {
+            video.pause();
+          }
+        });
+      }
+
+      function getDistanceToViewportCenter(video) {
+        const rect = video.getBoundingClientRect();
+        const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const centerX = viewportWidth / 2;
+        const centerY = viewportHeight / 2;
+        const videoCenterX = rect.left + rect.width / 2;
+        const videoCenterY = rect.top + rect.height / 2;
+        const dx = videoCenterX - centerX;
+        const dy = videoCenterY - centerY;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+      function getVideoCenterY(video) {
+        const rect = video.getBoundingClientRect();
+        return rect.top + rect.height / 2;
+      }
+
+      function groupVideosByVisualRow(visibleVideos) {
+        const rowTolerance = 80;
+        const rows = [];
+
+        visibleVideos
+          .slice()
+          .sort(function (a, b) {
+            return getVideoCenterY(a) - getVideoCenterY(b);
+          })
+          .forEach(function (video) {
+            const centerY = getVideoCenterY(video);
+            const row = rows.find(function (candidateRow) {
+              return Math.abs(candidateRow.centerY - centerY) <= rowTolerance;
+            });
+
+            if (row) {
+              row.videos.push(video);
+              row.centerY =
+                row.videos.reduce(function (sum, rowVideo) {
+                  return sum + getVideoCenterY(rowVideo);
+                }, 0) / row.videos.length;
+              return;
+            }
+
+            rows.push({
+              centerY: centerY,
+              videos: [video]
+            });
+          });
+
+        return rows;
+      }
+
+      function isNearViewport(video) {
+        const rect = video.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+        return rect.bottom >= -lazyLoadDistance && rect.top <= viewportHeight + lazyLoadDistance;
+      }
+
+      function loadNearViewportVideos() {
+        allVideos.forEach(function (video) {
+          if (isNearViewport(video)) {
+            loadVideo(video);
+          }
+        });
+      }
+
+      function syncPlaybackByPriority() {
+        if (document.hidden || !videos.length) {
+          return;
+        }
+
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const viewportCenterY = viewportHeight / 2;
+        const visibleVideos = videos.filter(function (video) {
+          return Boolean(visibleState.get(video));
+        });
+        const playableRows = groupVideosByVisualRow(visibleVideos)
+          .sort(function (a, b) {
+            return Math.abs(a.centerY - viewportCenterY) - Math.abs(b.centerY - viewportCenterY);
+          })
+          .slice(0, maxAutoPlayRows);
+        const rankedVisibleVideos = playableRows
+          .reduce(function (rowVideos, row) {
+            return rowVideos.concat(row.videos);
+          }, [])
+          .sort(function (a, b) {
+            return getDistanceToViewportCenter(a) - getDistanceToViewportCenter(b);
+          });
+
+        const playSet = new Set(rankedVisibleVideos.slice(0, maxAutoPlayVideos));
+        videos.forEach(function (video) {
+          updateVideoPlayback(video, playSet.has(video));
+        });
+      }
+
+      function updateVisibilityStateFallback() {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        videos.forEach(function (video) {
+          const rect = video.getBoundingClientRect();
+          const visiblePx = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+          const visibleRatio = Math.max(0, visiblePx) / Math.max(rect.height, 1);
+          visibleState.set(video, visibleRatio >= visibilityThreshold);
+        });
+      }
+
+      function requestSync() {
+        if (ticking) {
+          return;
+        }
+
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          loadNearViewportVideos();
+
+          if (!hasObserver) {
+            updateVisibilityStateFallback();
+          }
+          syncPlaybackByPriority();
+          ticking = false;
+        });
+      }
+
+      function getFullscreenVideo() {
+        const fullscreenElement =
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement;
+
+        if (!fullscreenElement) {
+          return null;
+        }
+
+        if (fullscreenElement.tagName && fullscreenElement.tagName.toLowerCase() === "video") {
+          return fullscreenElement;
+        }
+
+        if (typeof fullscreenElement.querySelector === "function") {
+          return fullscreenElement.querySelector("video");
+        }
+
+        return null;
+      }
+
+      function muteAllExcept(activeVideo) {
+        allVideos.forEach(function (video) {
+          video.muted = video !== activeVideo;
+        });
+      }
+
+      function syncFullscreenAudio() {
+        const fullscreenVideo = getFullscreenVideo();
+
+        if (fullscreenVideo) {
+          muteAllExcept(fullscreenVideo);
+          fullscreenVideo.muted = false;
+          if (fullscreenVideo.volume === 0) {
+            fullscreenVideo.volume = 1;
+          }
+          safePlay(fullscreenVideo);
+          return;
+        }
+
+        muteAllExcept(null);
+      }
+
+      videos.forEach(function (video) {
+        video.setAttribute("preload", "none");
+        visibleState.set(video, false);
+        video.pause();
+      });
+
+      if (hasObserver) {
+        const lazyObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                loadVideo(entry.target);
+                lazyObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: lazyLoadDistance + "px 0px", threshold: 0 }
+        );
+
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              const isVisible = entry.isIntersecting && entry.intersectionRatio >= visibilityThreshold;
+              visibleState.set(entry.target, isVisible);
+            });
+            requestSync();
+          },
+          { threshold: [0, visibilityThreshold, 0.5, 0.75, 1] }
+        );
+
+        videos.forEach(function (video) {
+          lazyObserver.observe(video);
+          observer.observe(video);
+        });
+      }
+
+      if (videos.length) {
+        window.addEventListener("scroll", requestSync, { passive: true });
+        window.addEventListener("resize", requestSync);
+        requestSync();
+      }
+
+      allVideos.forEach(function (video) {
+        video.addEventListener("mouseenter", function () {
+          loadVideo(video);
+        });
+        video.addEventListener("touchstart", function () {
+          loadVideo(video);
+        }, { passive: true });
+        video.addEventListener("focus", function () {
+          loadVideo(video);
+        });
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          pauseAllVideos();
+          return;
+        }
+        requestSync();
+      });
+
+      window.addEventListener("pageshow", function () {
+        if (!document.hidden) {
+          requestSync();
+        }
+      });
+
+      document.addEventListener("fullscreenchange", syncFullscreenAudio);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenAudio);
+      document.addEventListener("mozfullscreenchange", syncFullscreenAudio);
+      document.addEventListener("MSFullscreenChange", syncFullscreenAudio);
+
+      allVideos.forEach(function (video) {
+        video.addEventListener("webkitbeginfullscreen", function () {
+          muteAllExcept(video);
+          video.muted = false;
+          if (video.volume === 0) {
+            video.volume = 1;
+          }
+        });
+
+        video.addEventListener("webkitendfullscreen", function () {
+          muteAllExcept(null);
+        });
+      });
+    })();
+  </script>
+
+  </body>
+  </html>
