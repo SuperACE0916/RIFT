@@ -61,6 +61,58 @@
             <span class="hero-title-sub">Quadrupedal Navigation in Dense Clutter</span>
           </h1>
 
+          <div class="publication-authors landing-authors">
+            <p class="landing-author-names">
+              <span class="author-block">Jiaheng Lu<sup>1*</sup>,</span>
+              <span class="author-block">Xinyu Zhang<sup>1*</sup>,</span>
+              <span class="author-block">Jialang Cai<sup>1*</sup>,</span>
+              <span class="author-block">Jinya Su<sup>1&dagger;</sup>,</span>
+              <span class="author-block">Shihua Li<sup>1</sup>,</span>
+              <span class="author-block">Wen-Hua Chen<sup>2</sup></span>
+            </p>
+            <p class="landing-affiliations">
+              <span class="author-block"><sup>1</sup> Southeast University</span>
+              <span class="author-block"><sup>2</sup> The Hong Kong Polytechnic University</span>
+            </p>
+            <p class="landing-author-notes">
+              <span class="author-block"><sup>*</sup> Equal contribution</span>
+              <span class="author-block"><sup>&dagger;</sup> Corresponding author</span>
+            </p>
+          </div>
+
+          <div class="publication-links landing-links">
+            <a class="button is-dark is-rounded"
+               href="https://www.youtube.com/watch?v=dVXMPjz-bXM"
+               target="_blank" rel="noopener noreferrer">
+              <span class="landing-video-icon" aria-hidden="true"><i class="fab fa-youtube"></i></span>
+              <span>Real-World</span>
+            </a>
+            <a class="button is-dark is-rounded"
+               href="https://www.youtube.com/watch?v=c_o0QHQkV7o"
+               target="_blank" rel="noopener noreferrer">
+              <span class="landing-video-icon" aria-hidden="true"><i class="fab fa-youtube"></i></span>
+              <span>Simulation</span>
+            </a>
+            <a class="button is-dark is-rounded"
+               href="https://www.bilibili.com/video/BV1A8kqziEkS?t=8.0"
+               target="_blank" rel="noopener noreferrer">
+              <span class="landing-bilibili-icon" aria-hidden="true"><i class="fas fa-tv"></i></span>
+              <span>Bilibili</span>
+            </a>
+            <a class="button is-dark is-rounded"
+               href="static/pdfs/Appendix.pdf" download aria-label="Download Appendix (PDF)">
+              <i class="fas fa-file-pdf fa-lg" aria-hidden="true"></i>
+              <span>Appendix</span>
+            </a>
+            <button class="button is-dark is-rounded" type="button" disabled>
+              <i class="fas fa-code fa-lg" aria-hidden="true"></i>
+              <span class="landing-code-label">
+                <span>Code</span>
+                <small>Coming soon</small>
+              </span>
+            </button>
+          </div>
+
           <p class="landing-scroll-hint">Scroll to explore experiments and results</p>
         </div>
       </div>
@@ -82,37 +134,6 @@
 
 
 
-<section class="hero is-small is-light range-top-videos">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-vcentered">
-        <div class="column is-6-desktop is-12-tablet has-text-centered">
-          <h2 class="title is-3 range-top-videos-title">Real-World Experiment</h2>
-          <a class="publication-video youtube-video-button"
-             href="https://www.youtube.com/watch?v=8f6Z3EBh1sg"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Watch Real-World Experiment on YouTube (opens in a new tab)">
-            <img src="static/images/rift-real-youtube-cover.jpg" alt="" loading="lazy">
-            <span class="youtube-play-button" aria-hidden="true"><i class="fab fa-youtube"></i></span>
-          </a>
-        </div>
-
-        <div class="column is-6-desktop is-12-tablet has-text-centered">
-          <h2 class="title is-3 range-top-videos-title">Simulation Demo</h2>
-          <a class="publication-video youtube-video-button"
-             href="https://www.youtube.com/watch?v=c_o0QHQkV7o"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Watch Simulation Demo on YouTube (opens in a new tab)">
-            <img src="static/images/rift-sim-youtube-cover.jpg" alt="" loading="lazy">
-            <span class="youtube-play-button" aria-hidden="true"><i class="fab fa-youtube"></i></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 <section class="section hero is-light abstract-section">
   <div class="container">
     <div class="columns is-centered has-text-centered">
@@ -120,7 +141,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified" style="line-height: 1.7;">
           <p>
-            Fast quadrupedal navigation in dense clutter requires a robot to remain agile while continuously regulating collision risk under limited perception. Existing agile locomotion policies often lack an explicit interface between local risk and speed, and purely reactive perception may fail when recently observed obstacles leave the camera field of view before the robot has cleared them. We present <strong>RIFT</strong>, a risk-conditioned perception-locomotion framework for high-speed traversal in dense clutter. RIFT introduces an Action-sampled Risk Estimator (ARE) that evaluates the local action neighborhood around an agile locomotion prior and predicts current risk, short-horizon future risk, and action-induced risk dispersion. These estimates are converted into a risk-gated velocity envelope and further used as online cues for residual action correction. RIFT also proposes Offline-and-Online Risk-aware Memory-enhanced Action Correction (OAO-RMAC), which combines offline risk-aware velocity regularization with online risk-conditioned memory to suppress locally fragile motions while preserving agile traversal. For onboard perception, RIFT uses a causal-inspired two-stage depth-to-ray training scheme that maps depth images to an 11-ray distance representation with real-world LiDAR supervision. Across simulation and real-world experiments on a Unitree Go2 covering more than 20 challenging scenarios, RIFT substantially improves the success--safety tradeoff over the Agile and ABS baselines, achieving a 95.5% real-world success rate and a peak velocity of 4.14&nbsp;m/s while running fully onboard at 50&nbsp;Hz.
+            Fast quadrupedal navigation in dense clutter requires a robot to remain agile while continuously regulating collision risk under limited perception. We present <strong>RIFT</strong>, a risk-conditioned perception-locomotion framework for high-speed traversal in dense clutter. RIFT introduces an Action-sampled Risk Estimator (ARE) that evaluates the local action neighborhood around an agile locomotion prior and predicts current risk, short-horizon future risk, and action-induced risk dispersion. These estimates are converted into a risk-gated velocity envelope and further used as online cues for residual action correction. RIFT also proposes Offline-and-Online Risk-aware Memory-enhanced Action Correction (OAO-RMAC), which combines offline risk-aware velocity regularization with online risk-conditioned memory to suppress locally fragile motions while preserving agile traversal. For onboard perception, RIFT uses a causal-inspired two-stage depth-to-ray training scheme that maps depth images to an 11-ray distance representation with real-world LiDAR supervision. Across simulation and real-world experiments on a Unitree Go2 covering 22 challenging scenarios, RIFT substantially improves the success&ndash;safety tradeoff over the Agile and ABS baselines, achieving a 95.5% real-world success rate and a peak velocity of 4.14&nbsp;m/s while running fully onboard at 50&nbsp;Hz.
           </p>
         </div>
       </div>

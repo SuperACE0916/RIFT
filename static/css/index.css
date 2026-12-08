@@ -105,14 +105,70 @@ body {
   letter-spacing: 0.01em;
 }
 
-.hero-landing .landing-authors,
-.hero-landing .landing-authors small,
-.hero-landing .landing-authors i {
-  color: rgba(241, 245, 249, 0.93);
+.hero-landing .landing-authors {
+  color: #f1f5f9;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-landing .landing-author-names {
+  font-size: clamp(1.05rem, 1.65vw, 1.4rem);
+  font-weight: 600;
+}
+
+.hero-landing .landing-affiliations,
+.hero-landing .landing-author-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.25rem;
+}
+
+.hero-landing .landing-affiliations {
+  margin-top: 0.4rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+}
+
+.hero-landing .landing-author-notes {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
 }
 
 .hero-landing .landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
   margin-top: 1.2rem;
+}
+
+.hero-landing .landing-links .button {
+  inline-size: min(10rem, 100%);
+  min-block-size: 2.75rem;
+  gap: 0.55rem;
+}
+
+.hero-landing .landing-video-icon {
+  display: inline-grid;
+  place-items: center;
+  color: #ff3048;
+  font-size: 1.3rem;
+}
+
+.hero-landing .landing-video-icon::before,
+.hero-landing .landing-video-icon > .fa-youtube {
+  grid-area: 1 / 1;
+}
+
+.hero-landing .landing-video-icon::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  background: #fff;
+}
+
+.hero-landing .landing-bilibili-icon {
+  color: #00aeec;
+  font-size: 1.3rem;
 }
 
 .hero-landing .publication-links .button.is-dark {
@@ -122,9 +178,31 @@ body {
   backdrop-filter: blur(2px);
 }
 
-.hero-landing .publication-links .button.is-dark:hover {
+.hero-landing .publication-links .button.is-dark:hover:not(:disabled) {
   background: rgba(30, 41, 59, 0.9);
   border-color: rgba(191, 219, 254, 0.72);
+}
+
+.hero-landing .publication-links .button.is-dark:disabled {
+  color: #cbd5e1;
+  opacity: 1;
+}
+
+.hero-landing .landing-code-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.hero-landing .landing-code-label small {
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+}
+
+.hero-landing .publication-links .button.is-dark:focus-visible {
+  outline: 2px solid #f8fafc;
+  outline-offset: 3px;
 }
 
 .hero-landing .landing-scroll-hint {
@@ -150,21 +228,6 @@ body {
   color: var(--range-text);
 }
 
-.range-top-videos .hero-body {
-  padding-top: 3.1rem;
-  padding-bottom: 2rem;
-}
-
-.range-top-videos-title {
-  margin-bottom: 1rem !important;
-}
-
-/* Section palette control requested by user:
-   - top dual-video section and Abstract: gray
-   - all sections below Abstract: white
-   - footer keeps its original Bulma color
-*/
-.hero.is-light.range-top-videos,
 .section.hero.is-light.abstract-section {
   background-color: #fafafa !important;
 }
@@ -277,11 +340,6 @@ body {
   .hero-landing .landing-scroll-hint {
     font-size: 0.78rem;
   }
-
-  .range-top-videos .hero-body {
-    padding-top: 2.2rem;
-    padding-bottom: 1.2rem;
-  }
 }
 
 .publication-authors {
@@ -338,51 +396,6 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-}
-
-.youtube-video-button {
-    display: block;
-    background: #111827;
-    color: #ffffff;
-}
-
-.youtube-video-button img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.youtube-video-button::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.28);
-    transition: background 0.2s ease;
-}
-
-.youtube-video-button:hover img {
-    transform: scale(1.03);
-    filter: brightness(1.06);
-}
-
-.youtube-video-button:hover::after {
-    background: rgba(15, 23, 42, 0.15);
-}
-
-.youtube-play-button {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1;
-    transform: translate(-50%, -50%);
-    color: #ff0000;
-    font-size: clamp(3rem, 7vw, 5rem);
-    line-height: 1;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.38));
 }
 
 .publication-body img {
